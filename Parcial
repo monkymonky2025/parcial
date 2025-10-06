@@ -1,0 +1,91 @@
+//Parcial #2  
+//1. Algoritmos de costos mínimos 
+//Ejercicio: 
+//Dado un grafo con 10 vértices y pesos generados aleatoriamente entre 1 y 100, 
+//implementa un programa en Java que: 
+//● Construya automáticamente la matriz de adyacencia. 
+//● Calcule el costo del Árbol de Expansión Mínima (MST) usando Prim y Kruskal. 
+//● Verifique si ambos métodos generan el mismo conjunto de aristas (no solo el 
+//mismo costo). 
+//● Si difieren, el programa debe mostrar las diferencias.
+
+//(0, 1, 5),
+//(1, 2, 10),
+//(2, 3, 15),
+//(3, 4, 20),
+//(5, 6, 25),
+//(6, 7, 30),
+//(7, 8, 35),
+//(8, 9, 40),
+//(9, 10, 45),
+//(10, 11, 50);
+
+
+
+
+
+
+
+
+
+import java.util.*;
+
+import com.sun.javafx.geom.Edge;
+
+import java.util.Arrays;
+
+import java.util.Collections;
+
+class Edge implements Comparable<Edge> {
+    int src, dest, weight;
+    Edge(int s, int d, int w) { src = s; dest = d; weight = w; }
+    @Override
+    public int compareTo(Edge other) { return this.weight - other.weight; }
+}
+
+class UnionFind {
+    int[] parent, rank;
+    UnionFind(int n) { parent = new int[n]; rank = new int[n]; for (int i=0;i<n;i++) parent[i]=i; }
+    int find(int x) { return parent[x]==x?x: (parent[x]=find(parent[x])); }
+    boolean union(int a,int b) {
+        int ra=find(a), rb=find(b); if(ra==rb) return false;
+        if(rank[ra]<rank[rb]) parent[ra]=rb;
+        else if(rank[rb]<rank[ra]) parent[rb]=ra;
+        else { parent[rb]=ra; rank[ra]++; }
+        return true;
+    }
+}
+
+public class GrafosMST_Kruskal {
+    static void kruskalMST(int V, List<Edge> edges) {
+        Collections.sort(edges);
+        UnionFind uf = new UnionFind(V);
+        int total=0;
+        System.out.println("Aristas del MST (Kruskal):");
+        for (Edge e : edges) {
+            if (uf.union(e.src, e.dest)) {
+                System.out.println(e.src + " - " + e.dest + " : " + e.weight);
+                total += e.weight;
+            }
+        }
+        System.out.println("Costo total MST = " + total);
+    }
+
+    public static void main(String[] args) {
+        int V = 5;
+        List<Edge> edges = Arrays.asList(
+            new Edge(0,1,5),
+            new Edge(1,2,10),
+            new Edge(2,3,15),
+            new Edge(3,4,20),
+            new Edge(4,5,25),
+            new Edge(5,6,30),
+            new Edge(6,7,35),
+            new Edge(7,8,40).
+            new Edge(8,9,45),
+            new Edge(9,10,50),
+            new Edge(4,5,55)
+        );
+        kruskalMST(V, edges);
+    }
+}
